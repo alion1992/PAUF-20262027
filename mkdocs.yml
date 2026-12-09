@@ -22,5 +22,8 @@ nav:
     - Vistas Django: unidad2/vistas.md
     - Test: unidad2/test.md
     - Despliegue: unidad2/despliegue.md
+  - "Unidad 3 - Desarrollo de aplicaciones Back-End con Spring Boot":
+    - Introducción y creación del proyecto: unidad3/introduccion.md
+    - Arquitectura de una aplicación Spring Boot: unidad3/arquitectura.md
      
      
