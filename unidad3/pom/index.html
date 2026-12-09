@@ -1,0 +1,2200 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Programación de Aplicaciones utilizando Frameworks">
+      
+      
+      
+      
+        <link rel="prev" href="../arquitectura/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Pom.xml Ejemplos y uso - PAUF</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#el-archivo-pomxml-en-spring-boot" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="PAUF" class="md-header__button md-logo" aria-label="PAUF" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PAUF
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pom.xml Ejemplos y uso
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PAUF" class="md-nav__button md-logo" aria-label="PAUF" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PAUF
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 1 - Fundamentos de Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 1 - Fundamentos de Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad1/unidad1-fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de programación Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad1/unidad1-parte2-poo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orientación a objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios Clase
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ejercicios Clase
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad1/ejerciciosClase/ejercicios-fundamentos-parte1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios fundamentos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad1/ejerciciosClase/ejercicio-la-liga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios la liga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad1/ejerciciosClase/ejercicios-ficheros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios ficheros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 2 - Desarrollo de aplicaciones Back-End con Django
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 2 - Desarrollo de aplicaciones Back-End con Django
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/primeros_pasos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/relaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consultas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/vistas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vistas Django
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../unidad2/despliegue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Despliegue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 3 - Desarrollo de aplicaciones Back-End con Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidad 3 - Desarrollo de aplicaciones Back-End con Spring Boot
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción y creación del proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arquitectura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitectura de una aplicación Spring Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pom.xml Ejemplos y uso
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pom.xml Ejemplos y uso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-que-es-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ¿Qué es Maven?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. ¿Qué es Maven?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-es-el-archivo-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es el archivo pom.xml?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-estructura-general-del-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Estructura general del pom.xml
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Estructura general del pom.xml">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-declaracion-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Declaración XML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-elemento-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Elemento project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-version-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Versión del modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-herencia-spring-boot-parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Herencia: Spring Boot Parent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-identificacion-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Identificación del proyecto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Identificación del proyecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-significa-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué significa SNAPSHOT?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-propiedades-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Propiedades del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dependencias-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dependencias (dependencies)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Dependencias (dependencies)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-como-se-declara-una-dependencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. ¿Cómo se declara una dependencia?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-dependencias-de-nuestro-proyecto-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Dependencias de nuestro proyecto final
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2. Dependencias de nuestro proyecto final">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lombok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lombok
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-devtools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot DevTools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-data-jpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Data JPA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-security-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Security Crypto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jjwt-json-web-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JJWT (JSON Web Token)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-que-es-el-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ¿Qué es el scope?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-plugins-de-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Plugins de Maven
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-como-trabaja-maven-cuando-anadimos-una-dependencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. ¿Cómo trabaja Maven cuando añadimos una dependencia?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. ¿Cómo trabaja Maven cuando añadimos una dependencia?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repositorio-local-de-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repositorio local de Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-comandos-maven-mas-utilizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Comandos Maven más utilizados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-que-es-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ¿Qué es Maven?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. ¿Qué es Maven?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-es-el-archivo-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es el archivo pom.xml?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-estructura-general-del-pomxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Estructura general del pom.xml
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Estructura general del pom.xml">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-declaracion-xml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Declaración XML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-elemento-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Elemento project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-version-del-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Versión del modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-herencia-spring-boot-parent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Herencia: Spring Boot Parent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-identificacion-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Identificación del proyecto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Identificación del proyecto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-significa-snapshot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué significa SNAPSHOT?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-propiedades-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Propiedades del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-dependencias-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Dependencias (dependencies)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Dependencias (dependencies)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-como-se-declara-una-dependencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. ¿Cómo se declara una dependencia?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-dependencias-de-nuestro-proyecto-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Dependencias de nuestro proyecto final
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2. Dependencias de nuestro proyecto final">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lombok" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lombok
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-devtools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot DevTools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-data-jpa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Data JPA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-security-crypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Security Crypto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jjwt-json-web-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JJWT (JSON Web Token)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spring-boot-starter-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spring Boot Starter Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-que-es-el-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. ¿Qué es el scope?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-plugins-de-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Plugins de Maven
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-como-trabaja-maven-cuando-anadimos-una-dependencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. ¿Cómo trabaja Maven cuando añadimos una dependencia?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. ¿Cómo trabaja Maven cuando añadimos una dependencia?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repositorio-local-de-maven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repositorio local de Maven
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-comandos-maven-mas-utilizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Comandos Maven más utilizados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="el-archivo-pomxml-en-spring-boot">El archivo pom.xml en Spring Boot</h1>
+<h2 id="1-que-es-maven">1. ¿Qué es Maven?</h2>
+<p><strong>Maven</strong> es una herramienta de gestión y automatización de proyectos Java. Nos permite gestionar las dependencias, compilar el código, ejecutar pruebas y generar el archivo final de nuestra aplicación.</p>
+<p>En lugar de descargar manualmente las bibliotecas que necesitamos, Maven se encarga de buscarlas y descargarlas automáticamente desde repositorios, como Maven Central.</p>
+<p>Por ejemplo, si queremos trabajar con Spring Boot, PostgreSQL o Spring Security, únicamente tenemos que declarar las dependencias necesarias en nuestro proyecto.</p>
+<p>Maven se encarga del resto.</p>
+<h3 id="que-es-el-archivo-pomxml">¿Qué es el archivo pom.xml?</h3>
+<p>El archivo <code>pom.xml</code> (<em>Project Object Model</em>) es el archivo principal de configuración de un proyecto Maven.</p>
+<p>En él definimos:</p>
+<ul>
+<li>Los datos identificativos del proyecto.</li>
+<li>La versión de Java que utilizaremos.</li>
+<li>Las dependencias o bibliotecas externas.</li>
+<li>Los complementos (<em>plugins</em>) que utilizaremos.</li>
+<li>La configuración necesaria para compilar y empaquetar la aplicación.</li>
+</ul>
+<p>Es decir, el <code>pom.xml</code> es el archivo que le indica a Maven cómo debe gestionar nuestro proyecto.</p>
+<hr />
+<h2 id="2-estructura-general-del-pomxml">2. Estructura general del pom.xml</h2>
+<p>Vamos a analizar el archivo <code>pom.xml</code> de nuestro proyecto final, explicando cada uno de sus apartados.</p>
+<h3 id="21-declaracion-xml">2.1. Declaración XML</h3>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+</code></pre>
+<p>Indica que estamos trabajando con un documento XML y que su codificación de caracteres es UTF-8.</p>
+<p>XML es un lenguaje de marcado que permite estructurar información mediante etiquetas.</p>
+<h3 id="22-elemento-project">2.2. Elemento project</h3>
+<pre><code class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+</code></pre>
+<p>Es el elemento raíz del archivo. Todos los elementos de configuración de Maven deben estar dentro de él.</p>
+<p>Los atributos indican el espacio de nombres XML y el esquema que define la estructura válida del documento.</p>
+<h3 id="23-version-del-modelo">2.3. Versión del modelo</h3>
+<pre><code class="language-xml">&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+</code></pre>
+<p>Indica la versión del modelo POM que utiliza Maven.</p>
+<p><strong>Importante:</strong> No es la versión de Maven que tenemos instalada ni la versión de Spring Boot.</p>
+<p>Es la versión del formato de configuración del archivo.</p>
+<hr />
+<h2 id="3-herencia-spring-boot-parent">3. Herencia: Spring Boot Parent</h2>
+<p>Uno de los elementos más importantes de nuestro proyecto es el apartado <code>parent</code>.</p>
+<pre><code class="language-xml">&lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.5.14&lt;/version&gt;
+    &lt;relativePath/&gt;
+&lt;/parent&gt;
+</code></pre>
+<p>Spring Boot proporciona un POM padre que incorpora una configuración predeterminada para nuestros proyectos.</p>
+<p>Gracias a él, no necesitamos configurar manualmente multitud de aspectos de Maven.</p>
+<p>Este POM padre proporciona, entre otras cosas:</p>
+<ul>
+<li>Versiones compatibles de muchas dependencias.</li>
+<li>Configuración predeterminada de compilación.</li>
+<li>Configuración de plugins habituales.</li>
+<li>Gestión centralizada de versiones.</li>
+</ul>
+<p>Vamos a identificar sus elementos:</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupId</code></td>
+<td>Organización o grupo al que pertenece el artefacto.</td>
+</tr>
+<tr>
+<td><code>artifactId</code></td>
+<td>Nombre del artefacto que utilizamos.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>Versión de Spring Boot.</td>
+</tr>
+<tr>
+<td><code>relativePath</code></td>
+<td>Indica dónde buscar el POM padre localmente.</td>
+</tr>
+</tbody>
+</table>
+<p>En nuestro caso, utilizamos Spring Boot <strong>3.5.14</strong>.</p>
+<p>La etiqueta <code>&lt;relativePath/&gt;</code> vacía indica que Maven debe buscar el POM padre en el repositorio y no en una ruta relativa del proyecto.</p>
+<p><strong>¿Por qué es importante?</strong></p>
+<p>Porque podemos declarar dependencias de Spring Boot sin indicar sus versiones individualmente. El POM padre gestiona las versiones compatibles.</p>
+<hr />
+<h2 id="4-identificacion-del-proyecto">4. Identificación del proyecto</h2>
+<pre><code class="language-xml">&lt;groupId&gt;vdg.marcha&lt;/groupId&gt;
+&lt;artifactId&gt;puertollano&lt;/artifactId&gt;
+&lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+</code></pre>
+<p>Estos tres elementos identifican nuestro proyecto Maven.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupId</code></td>
+<td><code>vdg.marcha</code></td>
+<td>Identifica el grupo u organización.</td>
+</tr>
+<tr>
+<td><code>artifactId</code></td>
+<td><code>puertollano</code></td>
+<td>Nombre del proyecto.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>0.0.1-SNAPSHOT</code></td>
+<td>Versión actual del proyecto.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="que-significa-snapshot">¿Qué significa SNAPSHOT?</h3>
+<p>La palabra <code>SNAPSHOT</code> indica que estamos trabajando con una versión de desarrollo del proyecto.</p>
+<p>Por ejemplo:</p>
+<ul>
+<li><code>0.0.1-SNAPSHOT</code>: versión en desarrollo.</li>
+<li><code>1.0.0</code>: primera versión estable.</li>
+<li><code>1.1.0</code>: nueva versión con funcionalidades añadidas.</li>
+</ul>
+<p>Maven utiliza esta distinción para diferenciar versiones de desarrollo de versiones definitivas.</p>
+<hr />
+<h2 id="5-propiedades-del-proyecto">5. Propiedades del proyecto</h2>
+<pre><code class="language-xml">&lt;properties&gt;
+    &lt;java.version&gt;17&lt;/java.version&gt;
+&lt;/properties&gt;
+</code></pre>
+<p>El apartado <code>properties</code> permite definir propiedades que podemos reutilizar en diferentes partes del archivo.</p>
+<p>En nuestro caso, indicamos que el proyecto utiliza Java 17.</p>
+<p>Spring Boot utilizará esta configuración para gestionar la compilación del proyecto.</p>
+<p><strong>Importante:</strong> La versión de Java debe ser compatible con la versión de Spring Boot utilizada.</p>
+<p>Spring Boot 3.5.x requiere Java 17 como mínimo, por lo que podemos utilizar Java 17, 21 o versiones posteriores compatibles.</p>
+<hr />
+<h2 id="6-dependencias-dependencies">6. Dependencias (dependencies)</h2>
+<p>Este es uno de los apartados más importantes del archivo <code>pom.xml</code>.</p>
+<p>Las dependencias son bibliotecas externas que incorporamos a nuestro proyecto para utilizar funcionalidades que ya están implementadas.</p>
+<p>Por ejemplo, si queremos crear una API REST, conectarnos a PostgreSQL o implementar autenticación, necesitamos incorporar las dependencias correspondientes.</p>
+<p>Todas las dependencias se incluyen dentro de:</p>
+<pre><code class="language-xml">&lt;dependencies&gt;
+    &lt;!-- Dependencias del proyecto --&gt;
+&lt;/dependencies&gt;
+</code></pre>
+<p>Cada biblioteca se declara mediante una etiqueta <code>dependency</code>.</p>
+<h3 id="61-como-se-declara-una-dependencia">6.1. ¿Cómo se declara una dependencia?</h3>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Los elementos principales son:</p>
+<ul>
+<li><code>groupId</code>: organización que proporciona la biblioteca.</li>
+<li><code>artifactId</code>: nombre de la biblioteca.</li>
+<li><code>version</code>: versión concreta, cuando necesitamos especificarla.</li>
+<li><code>scope</code>: ámbito en el que se utilizará la dependencia.</li>
+<li><code>optional</code>: indica si la dependencia debe considerarse opcional para los proyectos que dependan del nuestro.</li>
+</ul>
+<p>Si utilizamos el POM padre de Spring Boot, muchas dependencias ya tienen su versión gestionada y no necesitamos escribirla.</p>
+<h3 id="62-dependencias-de-nuestro-proyecto-final">6.2. Dependencias de nuestro proyecto final</h3>
+<p>Vamos a estudiar las dependencias que hemos utilizado en nuestra aplicación.</p>
+<h4 id="spring-boot-starter-web">Spring Boot Starter Web</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Permite desarrollar aplicaciones web y API REST.</p>
+<p>Incorpora las herramientas necesarias para trabajar con:</p>
+<ul>
+<li>Controladores REST.</li>
+<li>Peticiones HTTP.</li>
+<li>Respuestas JSON.</li>
+<li>Servidor web embebido Tomcat.</li>
+</ul>
+<p>Por ejemplo, nos permite crear controladores con <code>@RestController</code> y definir rutas mediante <code>@GetMapping</code>, <code>@PostMapping</code> o <code>@PutMapping</code>.</p>
+<h4 id="spring-boot-starter-test">Spring Boot Starter Test</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Proporciona las herramientas necesarias para realizar pruebas automatizadas.</p>
+<p>Incluye bibliotecas como JUnit y Mockito.</p>
+<p>El ámbito <code>test</code> indica que esta dependencia solamente se necesita para compilar y ejecutar las pruebas, no para ejecutar la aplicación en producción.</p>
+<h4 id="lombok">Lombok</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+    &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Lombok permite reducir código repetitivo en nuestras clases Java.</p>
+<p>Por ejemplo, mediante anotaciones podemos generar automáticamente:</p>
+<ul>
+<li>Getters y setters.</li>
+<li>Constructores.</li>
+<li>Métodos <code>toString()</code>.</li>
+<li>Métodos <code>equals()</code> y <code>hashCode()</code>.</li>
+</ul>
+<p>Algunas anotaciones habituales son:</p>
+<pre><code class="language-java">@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+</code></pre>
+<p>La propiedad <code>optional</code> indica que esta dependencia no se transmite automáticamente como dependencia obligatoria a otros proyectos que utilicen nuestro artefacto.</p>
+<h4 id="spring-boot-starter-validation">Spring Boot Starter Validation</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Permite validar los datos que recibimos desde el cliente.</p>
+<p>Por ejemplo, podemos comprobar que un campo es obligatorio, que un correo electrónico tiene un formato correcto o que un número se encuentra dentro de un rango.</p>
+<p>Ejemplo:</p>
+<pre><code class="language-java">public class UsuarioDTO {
+
+    @NotBlank
+    private String nombre;
+
+    @Email
+    private String email;
+
+    @Min(18)
+    private int edad;
+}
+</code></pre>
+<p>Posteriormente, podemos utilizar <code>@Valid</code> en nuestros controladores para ejecutar las validaciones.</p>
+<h4 id="spring-boot-devtools">Spring Boot DevTools</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Proporciona herramientas para facilitar el desarrollo.</p>
+<p>Una de sus funcionalidades más conocidas es la posibilidad de reiniciar automáticamente la aplicación cuando detecta cambios en el código compilado.</p>
+<p>El ámbito <code>runtime</code> indica que se necesita durante la ejecución, pero no para compilar el código fuente.</p>
+<p>Está pensado principalmente para el entorno de desarrollo.</p>
+<h4 id="spring-boot-starter-data-jpa">Spring Boot Starter Data JPA</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Permite trabajar con bases de datos relacionales utilizando JPA.</p>
+<p>JPA es una especificación de Java que permite mapear objetos Java con tablas de una base de datos.</p>
+<p>Spring Data JPA facilita las operaciones habituales mediante repositorios.</p>
+<p>Por ejemplo:</p>
+<pre><code class="language-java">public interface UsuarioRepository
+        extends JpaRepository&lt;Usuario, Long&gt; {
+
+}
+</code></pre>
+<p>Sin necesidad de implementar manualmente las operaciones CRUD básicas, podemos utilizar métodos como:</p>
+<pre><code class="language-java">findAll();
+findById(id);
+save(usuario);
+deleteById(id);
+</code></pre>
+<h4 id="postgresql">PostgreSQL</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.postgresql&lt;/groupId&gt;
+    &lt;artifactId&gt;postgresql&lt;/artifactId&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Incorpora el controlador JDBC necesario para conectar nuestra aplicación Java con una base de datos PostgreSQL.</p>
+<p>JPA nos permite trabajar con objetos, pero necesitamos un driver para comunicarnos con el sistema gestor de bases de datos.</p>
+<p>El ámbito <code>runtime</code> indica que el controlador se necesita cuando ejecutamos la aplicación.</p>
+<h4 id="spring-security-crypto">Spring Security Crypto</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.security&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-security-crypto&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Proporciona funcionalidades criptográficas de Spring Security.</p>
+<p>En nuestro proyecto lo utilizamos, por ejemplo, para trabajar con contraseñas mediante <code>BCryptPasswordEncoder</code>.</p>
+<pre><code class="language-java">BCryptPasswordEncoder encoder =
+        new BCryptPasswordEncoder();
+
+String passwordEncriptada =
+        encoder.encode(&quot;123456&quot;);
+</code></pre>
+<h4 id="jjwt-json-web-token">JJWT (JSON Web Token)</h4>
+<p>Para trabajar con autenticación mediante JWT hemos incorporado tres dependencias.</p>
+<p><strong>JJWT API</strong></p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+    &lt;artifactId&gt;jjwt-api&lt;/artifactId&gt;
+    &lt;version&gt;0.12.5&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Contiene la API que utilizamos desde nuestro código Java para crear y validar tokens JWT.</p>
+<p><strong>JJWT Impl</strong></p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+    &lt;artifactId&gt;jjwt-impl&lt;/artifactId&gt;
+    &lt;version&gt;0.12.5&lt;/version&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Contiene la implementación interna de las operaciones JWT.</p>
+<p><strong>JJWT Jackson</strong></p>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+    &lt;artifactId&gt;jjwt-jackson&lt;/artifactId&gt;
+    &lt;version&gt;0.12.5&lt;/version&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Permite utilizar Jackson para serializar y deserializar los datos JSON que forman parte de los tokens.</p>
+<p>Las tres dependencias trabajan conjuntamente para permitirnos generar y validar tokens JWT.</p>
+<h4 id="spring-boot-starter-security">Spring Boot Starter Security</h4>
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Permite incorporar seguridad a nuestra aplicación.</p>
+<p>Proporciona funcionalidades como:</p>
+<ul>
+<li>Autenticación de usuarios.</li>
+<li>Autorización y control de acceso.</li>
+<li>Protección de endpoints.</li>
+<li>Configuración de filtros de seguridad.</li>
+<li>Integración con JWT mediante nuestra propia implementación.</li>
+</ul>
+<p>En nuestro proyecto lo utilizamos para controlar el acceso a los endpoints de la API.</p>
+<hr />
+<h2 id="7-que-es-el-scope">7. ¿Qué es el scope?</h2>
+<p>Como hemos visto, algunas dependencias incluyen la etiqueta <code>scope</code>.</p>
+<p>El scope determina en qué momento necesita Maven una dependencia.</p>
+<p>Los ámbitos más habituales son:</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compile</code></td>
+<td>Disponible durante la compilación y ejecución. Es el valor predeterminado.</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>Necesaria durante la ejecución, pero no para compilar el código fuente.</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Solamente se utiliza para compilar y ejecutar pruebas.</td>
+</tr>
+<tr>
+<td><code>provided</code></td>
+<td>Se necesita para compilar, pero se espera que el entorno de ejecución la proporcione.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo:</p>
+<ul>
+<li>PostgreSQL utiliza <code>runtime</code> porque necesitamos el driver cuando ejecutamos la aplicación.</li>
+<li>Spring Boot Starter Test utiliza <code>test</code> porque solamente lo necesitamos para las pruebas.</li>
+</ul>
+<hr />
+<h2 id="8-plugins-de-maven">8. Plugins de Maven</h2>
+<p>El último apartado importante de nuestro archivo es <code>build</code>.</p>
+<pre><code class="language-xml">&lt;build&gt;
+    &lt;plugins&gt;
+        &lt;plugin&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+        &lt;/plugin&gt;
+    &lt;/plugins&gt;
+&lt;/build&gt;
+</code></pre>
+<p>Los plugins son herramientas que amplían las funcionalidades de Maven y permiten realizar determinadas tareas durante el ciclo de vida del proyecto.</p>
+<p>En nuestro caso utilizamos:</p>
+<p><strong>spring-boot-maven-plugin</strong></p>
+<p>Es el plugin oficial de Spring Boot.</p>
+<p>Entre otras funcionalidades, permite:</p>
+<ul>
+<li>Empaquetar nuestra aplicación.</li>
+<li>Generar un archivo JAR ejecutable.</li>
+<li>Ejecutar la aplicación mediante Maven.</li>
+<li>Preparar el proyecto para su despliegue.</li>
+</ul>
+<p>Por ejemplo, podemos ejecutar:</p>
+<pre><code class="language-bash">mvn spring-boot:run
+</code></pre>
+<p>Para iniciar la aplicación directamente desde Maven.</p>
+<p>También podemos generar el JAR ejecutable:</p>
+<pre><code class="language-bash">mvn clean package
+</code></pre>
+<p>Y posteriormente ejecutarlo:</p>
+<pre><code class="language-bash">java -jar target/puertollano-0.0.1-SNAPSHOT.jar
+</code></pre>
+<hr />
+<h2 id="9-como-trabaja-maven-cuando-anadimos-una-dependencia">9. ¿Cómo trabaja Maven cuando añadimos una dependencia?</h2>
+<p>Imaginemos que queremos incorporar Spring Data JPA a nuestro proyecto.</p>
+<ol>
+<li>Añadimos la dependencia correspondiente al archivo <code>pom.xml</code>.</li>
+<li>Maven consulta los repositorios configurados para localizarla.</li>
+<li>Descarga la biblioteca y las dependencias adicionales que necesita.</li>
+<li>Guarda los archivos descargados en el repositorio local de Maven.</li>
+<li>IntelliJ actualiza las bibliotecas disponibles en el proyecto.</li>
+<li>Ya podemos importar y utilizar sus clases desde nuestro código Java.</li>
+</ol>
+<h3 id="repositorio-local-de-maven">Repositorio local de Maven</h3>
+<p>Maven almacena las dependencias descargadas en un repositorio local del equipo.</p>
+<p>Habitualmente se encuentra en:</p>
+<p><strong>Windows:</strong></p>
+<pre><code class="language-text">C:\Users\usuario\.m2\repository
+</code></pre>
+<p><strong>Linux y macOS:</strong></p>
+<pre><code class="language-text">~/.m2/repository
+</code></pre>
+<p>De esta forma, si otro proyecto necesita una biblioteca que ya hemos descargado, Maven puede reutilizarla sin tener que descargarla de nuevo, siempre que tenga disponible la versión necesaria.</p>
+<hr />
+<h2 id="10-comandos-maven-mas-utilizados">10. Comandos Maven más utilizados</h2>
+<p>Estos son algunos de los comandos que utilizaremos durante el desarrollo de nuestra aplicación Spring Boot.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Funcionalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mvn clean</code></td>
+<td>Elimina los archivos generados anteriormente en el directorio <code>target</code>.</td>
+</tr>
+<tr>
+<td><code>mvn compile</code></td>
+<td>Compila el código fuente.</td>
+</tr>
+<tr>
+<td><code>mvn test</code></td>
+<td>Ejecuta las pruebas automatizadas.</td>
+</tr>
+<tr>
+<td><code>mvn package</code></td>
+<td>Empaqueta el proyecto en un JAR o WAR.</td>
+</tr>
+<tr>
+<td><code>mvn clean package</code></td>
+<td>Limpia el proyecto y genera un nuevo paquete.</td>
+</tr>
+<tr>
+<td><code>mvn install</code></td>
+<td>Instala el artefacto generado en el repositorio local.</td>
+</tr>
+<tr>
+<td><code>mvn spring-boot:run</code></td>
+<td>Ejecuta la aplicación Spring Boot.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nota:</strong> En proyectos que incluyen Maven Wrapper podemos utilizar <code>./mvnw</code> en macOS/Linux o <code>mvnw.cmd</code> en Windows en lugar de depender de una instalación global de Maven.</p>
+<hr />
+<h2 id="11-resumen">11. Resumen</h2>
+<p>El archivo <code>pom.xml</code> es fundamental en cualquier proyecto Maven.</p>
+<p>En nuestro proyecto Spring Boot hemos utilizado sus diferentes apartados para configurar la aplicación:</p>
+<ul>
+<li><code>parent</code>: heredamos la configuración de Spring Boot.</li>
+<li><code>groupId</code>, <code>artifactId</code> y <code>version</code>: identificamos el proyecto.</li>
+<li><code>properties</code>: configuramos la versión de Java.</li>
+<li><code>dependencies</code>: incorporamos las bibliotecas necesarias.</li>
+<li><code>build</code>: configuramos los plugins que utilizaremos.</li>
+</ul>
+<p><strong>Idea fundamental:</strong> Cuando necesitamos una funcionalidad nueva en nuestro proyecto Java, normalmente buscamos la dependencia correspondiente, la incorporamos al <code>pom.xml</code> y Maven se encarga de descargarla y ponerla a nuestra disposición.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
