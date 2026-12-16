@@ -25,5 +25,7 @@ nav:
   - "Unidad 3 - Desarrollo de aplicaciones Back-End con Spring Boot":
     - Introducción y creación del proyecto: unidad3/introduccion.md
     - Arquitectura de una aplicación Spring Boot: unidad3/arquitectura.md
+    - Pom.xml Ejemplos y uso: unidad3/pom.md
+    - Modelos en Spring Boot JPA, propiedades y relaciones: unidad3/modelos.md
      
      
