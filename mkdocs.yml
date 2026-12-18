@@ -27,5 +27,6 @@ nav:
     - Arquitectura de una aplicación Spring Boot: unidad3/arquitectura.md
     - Pom.xml Ejemplos y uso: unidad3/pom.md
     - Modelos en Spring Boot JPA, propiedades y relaciones: unidad3/modelos.md
+    - Queries Nativas: unidad3/nativas.md
      
      
